@@ -1,0 +1,76 @@
+(G) DIVERSE TEAM
+There are n students in a school class, the rating of the 
+i-th student on Codehorses is 
+. You have to form a team consisting of k students (1≤k≤n) such that the ratings of all team members are distinct.
+If it is impossible to form a suitable team, print "NO" (without quotes). Otherwise print "YES", and then print 
+k distinct numbers which should be the indices of students in the team you form. If there are multiple answers, print any of them.
+Input
+The first line contains two integers 
+n
+n and 
+k
+k (1≤k≤n≤100) — the number of students and the size of the team you have to form.
+Output
+If it is impossible to form a suitable team, print "NO" (without quotes). Otherwise print "YES", and then print 
+k k distinct integers from 1 1 to n
+n which should be the indices of students in the team you form. All the ratings of the students in the team should be distinct. 
+You may print the indices in any order. If there are multiple answers, print any of them.
+Assume that the students are numbered from 11 to nn.
+Examples
+Input	            Output
+5 3                 YES
+15 13 15 15 12      1 2 5
+Input 	          Output
+5 4                 NO
+15 13 15 15 12
+Input	            Output
+4 4                YES
+20 10 40 30        1 2 3 4
+Note
+All possible answers for the first example:
+{1 2 5}
+{2 3 5}
+{2 4 5}
+Note that the order does not matter.
+
+// Solution in java code
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int k = sc.nextInt();
+        int[] arr = new int[n];
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+        int[] team = new int[k];
+        int count = 0;
+        for (int i = 0; i < n; i++) {
+            boolean repeat = false;
+            for (int j = 0; j < count; j++) {
+                if (arr[team[j] - 1] == arr[i]) {
+                    repeat = true;
+                    break;
+                }
+            }
+            if (!repeat) {
+                team[count] = i + 1;
+                count++;
+            }
+            if (count == k) {
+               break;
+             }
+        }
+        if (count < k) {
+            System.out.println("NO");
+        } else {
+            System.out.println("YES");
+            for (int i = 0; i < k; i++) {
+                System.out.print(team[i] + " ");
+            }
+        }
+        sc.close();
+    }
+}
